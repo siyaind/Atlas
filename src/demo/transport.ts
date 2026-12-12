@@ -30,9 +30,13 @@ let engine: Promise<Engine> | undefined
 let pending: Preview | undefined
 async function boot() {
   const go = new window.Go()
-  const response = await fetch('/atlas.wasm', { redirect: 'error', credentials: 'omit' })
-  if (!response.ok) throw Error('Demo engine unavailable. Refresh and retry.')
-  const { instance } = await WebAssembly.instantiate(await response.arrayBuffer(), go.importObject)
+  const engineLink = document.querySelector<HTMLLinkElement>('#atlas-engine')
+  if (!engineLink || new URL(engineLink.href).origin !== location.origin)
+    throw Error('Invalid demo engine URL.')
+  const response = await fetch(engineLink.href, { redirect: 'error', signal: AbortSignal.timeout(30000) })
+  if (!response.ok || !response.body) throw Error('Demo engine unavailable. Refresh and retry.')
+  const bytes = response.body.pipeThrough(new DecompressionStream('gzip'))
+  const { instance } = await WebAssembly.instantiate(await new Response(bytes).arrayBuffer(), go.importObject)
   void go.run(instance)
   if (!window.atlasReplay) throw Error('WebAssembly unavailable. Use a current browser.')
   return window.atlasReplay

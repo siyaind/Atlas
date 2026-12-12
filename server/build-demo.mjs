@@ -13,6 +13,7 @@ import {
 import { join, relative } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
+import { gzipSync } from 'node:zlib'
 const root = 'dist-demo'
 mkdirSync(root, { recursive: true })
 mkdirSync('.local', { recursive: true })
@@ -71,7 +72,7 @@ try {
   const out = relative(dir, root).replaceAll('\\', '/')
   const windows = process.platform === 'win32'
   const command =
-    'set -eu; export PATH="$HOME/sdk/go/bin:$PATH"; export GOTOOLCHAIN=local; GOOS=js GOARCH=wasm go build -buildvcs=false -trimpath -ldflags="-s -w" -o "$1/atlas.wasm" .; cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" "$1/wasm_exec.js"; cp "$(go env GOROOT)/LICENSE" "$1/GO-LICENSE.txt"'
+    'set -eu; export PATH="$HOME/sdk/go/bin:$PATH"; export GOTOOLCHAIN=local; GOOS=js GOARCH=wasm go build -buildvcs=false -trimpath -ldflags="-s -w" -o atlas.wasm .; cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" wasm_exec.js; cp "$(go env GOROOT)/LICENSE" "$1/GO-LICENSE.txt"'
   execFileSync(
     windows ? 'wsl.exe' : 'bash',
     [...(windows ? ['-d', 'Ubuntu', '-e', 'bash'] : []), '-c', command, 'build', out],
@@ -79,24 +80,30 @@ try {
   )
   const html = join(root, 'index.html')
   if (existsSync(html)) {
+    // Version both runtime files so navigation can reuse immutable assets.
+    const asset = (name, ext, bytes) => {
+      const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 16)
+      const path = 'assets/' + name + '-' + hash + ext
+      writeFileSync(join(root, path), bytes)
+      return '/' + path
+    }
+    const binary = asset('ledger', '.bin', gzipSync(readFileSync(join(dir, 'atlas.wasm')), { level: 9 }))
+    const runtime = asset('runtime', '.js', readFileSync(join(dir, 'wasm_exec.js')))
     const meta = [
+      '<link id="atlas-engine" rel="preload" href="' + binary + '" as="fetch" crossorigin />',
       '<meta name="description" content="Explore Atlas vaults, share trading, borrowing and risk allocation in an isolated browser demo. No wallet or funds required." />',
       '<meta property="og:title" content="Atlas · Managed liquidity" />',
       '<meta property="og:description" content="Explore six liquidity workflows with simulated balances. No wallet required." />',
       '<meta property="og:image" content="https://atlas-liquidity.vercel.app/social.png" />',
       '<meta name="twitter:card" content="summary_large_image" />',
     ].join('\n    ')
-    const id = createHash('sha256')
-      .update(readFileSync(join(root, 'atlas.wasm')))
-      .digest('hex')
-      .slice(0, 12)
     writeFileSync(
       html,
       get(html)
         .replace('<meta name="robots" content="noindex,nofollow" />', meta)
         .replace('Local liquidity lab', 'Managed liquidity')
         .replace('the local Atlas sandbox', 'the Atlas browser demo')
-        .replace('</head>', '<script src="/wasm_exec.js?v=' + id + '"></script>\n  </head>'),
+        .replace('</head>', '  <script src="' + runtime + '"></script>\n  </head>'),
     )
     copyFileSync('src/demo/vercel.json', join(root, 'vercel.json'))
   }
