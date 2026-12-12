@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-demo/
+.vercel/
+evidence/
+ATLAS_STATUS.md
+docs/verification.md
+*.pem
+*.key
+.local/
+playwright-report/
+test-results/
+*.log
+.env*

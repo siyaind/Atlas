@@ -1,0 +1,161 @@
+.atlas-payout {
+  --ap-label: 400 12px/1.5 var(--mono);
+  font: 400 14px/1.5 var(--sans);
+  color: var(--text);
+  min-width: 0;
+  container-type: inline-size;
+}
+.ap-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.ap-legend > div {
+  display: grid;
+}
+.ap-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ap-legend span::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.ap-legend > div + div span::before {
+  background: var(--blue);
+  border-radius: 1px;
+}
+.ap-legend strong {
+  font: 500 clamp(19px, 5.5cqw, 29px)/1.35 var(--mono);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.ap-legend small {
+  font: var(--ap-label);
+  color: var(--muted);
+}
+.ap-legend em {
+  color: var(--muted);
+  font: var(--ap-label);
+}
+.ap-plot {
+  position: relative;
+  height: clamp(125px, 34cqw, 200px);
+  margin: 38px 6px 48px;
+  font: var(--ap-label);
+  color: var(--muted);
+}
+.ap-plot svg {
+  overflow: visible;
+}
+.ap-plot path,
+.ap-plot line {
+  vector-effect: non-scaling-stroke;
+}
+.ap-threshold,
+.ap-axis {
+  position: absolute;
+  top: -23px;
+  transform: translateX(-50%);
+}
+.ap-axis {
+  transform: none;
+  left: 0;
+}
+.ap-dot {
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+}
+.ap-dot + .ap-dot {
+  background: var(--blue);
+  border-radius: 2px;
+}
+.ap-scale,
+.ap-label,
+.atlas-payout summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.ap-label output {
+  font: 500 14px/1.5 var(--mono);
+}
+.atlas-payout input[type='range'] {
+  width: 100%;
+  margin: 0;
+  display: block;
+  min-height: 44px;
+  accent-color: var(--accent);
+}
+.atlas-payout .ap-note,
+.atlas-payout caption {
+  color: var(--muted);
+  font: 400 13px/1.55 var(--sans);
+  text-align: left;
+}
+.atlas-payout details {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+}
+.atlas-payout summary {
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+}
+.atlas-payout summary::-webkit-details-marker {
+  display: none;
+}
+.atlas-payout details[open] summary svg {
+  transform: rotate(180deg);
+}
+.atlas-payout table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+}
+.atlas-payout th,
+.atlas-payout td {
+  font: 400 13px/1.5 var(--mono);
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  padding: 2px 0;
+}
+.atlas-payout th:first-child {
+  text-align: left;
+}
+.atlas-payout thead th {
+  color: var(--muted);
+  padding: 10px 0;
+  font-size: 12px;
+}
+.atlas-payout button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 44px;
+  min-width: 44px;
+  text-align: left;
+  border: none;
+  background: none;
+  color: var(--text);
+  padding: 0;
+}
+.atlas-payout button:hover,
+.atlas-payout button[aria-pressed='true'] {
+  color: var(--accent);
+}
+@container (max-width: 345px) {
+  .ap-axis span {
+    display: none;
+  }
+}
