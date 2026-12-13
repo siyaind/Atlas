@@ -1,6 +1,8 @@
 # Atlas
 
-[**Open the interactive demo**](https://atlas-liquidity.vercel.app/) · [Watch the 83-second walkthrough](https://atlas-liquidity.vercel.app/atlas-demo.mp4) · [Review the accounting](docs/architecture.md) · [Inspect the tests](tests)
+[**Open the Onyx testnet market**](https://atlas-onyx-testnet.vercel.app/) · [Try the six-module demo](https://atlas-liquidity.vercel.app/) · [Watch the 83-second demo](https://atlas-liquidity.vercel.app/atlas-demo.mp4) · [Review the accounting](docs/architecture.md)
+
+**Onyx status on December 13, 2026** — The [Atlas realm](testnet/realm/atlas.gno) was uploaded at [block 1,826,250](https://onyx.rpc.onbloc.xyz/tx?hash=0x4b340204b58308360e87af1beaecc15a99825358f196fad05fba4db145cba4bf). Activation is pending. The testnet client checks the network before enabling transactions. [Read the verification notes and check the current status](testnet/README.md).
 
 [![Atlas — Put your liquidity to work](public/social.png)](https://atlas-liquidity.vercel.app/)
 
@@ -23,9 +25,11 @@ The original 100 shares now belong to two people. The seller has 55 available an
 
 ## Choose a runtime
 
+**Onyx testnet.** The separate [wallet app](https://atlas-onyx-testnet.vercel.app/) supports native test GNOT collateral, lending, borrowing, repayment and withdrawals. Adena handles approvals. This market has no simulated balances, validator rewards or managed liquidity positions. Its public package path is `gno.land/r/g1zz7h0v5netp3w48aaylkvmqzpk88hhmwys80kp/atlas`.
+
 **Browser demo.** Use a modern browser with WebAssembly and session storage. Nine simulated accounts share one scenario in your tab. No wallet, network fees, signing service or blockchain connection is involved. Use Restart demo to clear that tab's actions. The [browser adapter](src/demo/bridge.go) runs the shared integer accounting and checks ownership and inventory after every operation. The simulation cannot prove authorization or network execution.
 
-**Local chain.** The React app talks to a loopback signer using disposable keys. The realms execute on a real local GnoVM. The server queries the chain to verify the result of each confirmed operation. The pool, staking, issuance, independent price feed and clock are local fixtures. See the [scope of the integrations](docs/integrations.md) and [risks](docs/risks.md). Use disposable assets only. Atlas is an independent experiment with no public-chain deployment or audit.
+**Local chain.** The React app talks to a loopback signer using disposable keys. The realms execute on a real local GnoVM. The server queries the chain to verify the result of each confirmed operation. The pool, staking, issuance, independent price feed and clock are local fixtures. See the [scope of the integrations](docs/integrations.md) and [risks](docs/risks.md). Use disposable assets only. Atlas is an independent experiment and has not been audited.
 
 ## Reproduce the browser demo
 

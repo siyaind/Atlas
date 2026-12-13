@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-demo/
+dist-testnet/
 .vercel/
 evidence/
 ATLAS_STATUS.md

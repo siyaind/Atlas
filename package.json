@@ -4,6 +4,12 @@
   "type": "module",
   "version": "1.0.0",
   "scripts": {
+    "build:testnet": "tsc -p testnet --noEmit && vite build testnet --outDir ../dist-testnet --emptyOutDir",
+    "preview:testnet": "vite preview testnet --outDir ../dist-testnet --host 127.0.0.1 --port 18791 --strictPort",
+    "test:testnet": "node --experimental-strip-types --test testnet/tests/*.test.ts",
+    "test:testnet:browser": "node --experimental-strip-types testnet/tests/browser.mjs",
+    "status:testnet": "node --experimental-strip-types testnet/tests/status.mjs",
+    "lint:testnet": "eslint testnet/app testnet/tests",
     "build:demo": "tsc --noEmit && vite build --mode demo --outDir dist-demo && node server/build-demo.mjs",
     "preview:demo": "vite preview --outDir dist-demo --host 127.0.0.1 --port 18790 --strictPort",
     "build": "tsc --noEmit && vite build",
